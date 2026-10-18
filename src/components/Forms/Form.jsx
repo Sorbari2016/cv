@@ -13,11 +13,7 @@ const Form = ({ title, formControls }) => {
     }, {}),
   );
 
-  // store valid, & error message state
-  const [validMessage, setValidMessage] = useState("");
-  const [errorMessage, setErrorMessage] = useState("");
-
-  // validate form data
+  // Handle form valiidations
 
   // handle input change
   const handleChange = (e) => {
@@ -47,8 +43,6 @@ const Form = ({ title, formControls }) => {
           type={control.type}
           value={inputVal[createCamelCase(control.label)]}
           onChange={handleChange}
-          validMessage={validMessage}
-          errorMessage={errorMessage}
         />
       ))}
       <span className="form-action">

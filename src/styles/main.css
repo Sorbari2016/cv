@@ -119,6 +119,19 @@ main:has(#hero) {
   background: #fafaf9;
 }
 
+/* VALIDATION */
+input:user-valid,
+select:user-valid {
+  border: 2px solid green;
+  outline: green;
+}
+
+input:user-invalid,
+select:user-invalid {
+  border: 2px solid lightpink;
+  outline: lightpink;
+}
+
 /* Mobile */
 @media (max-width: 900px) {
   #hero {
