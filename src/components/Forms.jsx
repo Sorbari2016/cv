@@ -8,6 +8,7 @@ const Forms = ({ savedData, onSave }) => {
   const [formIndex, setFormIndex] = useState(1);
   const [errorMessage, setErrorMessage] = useState("");
   const currentForm = forms.getFormById(formIndex); // derived
+  const [isReviewing, setIsReviewing] = useState(false);
 
   const handleSubmit = (e) => {
     // prevent default behaviour
@@ -28,6 +29,10 @@ const Forms = ({ savedData, onSave }) => {
     const newInfo = Object.fromEntries(formData.entries());
     onSave(formIndex, newInfo);
     setFormIndex((prevIndex) => prevIndex + 1);
+
+    if (formIndex === 3) {
+      setIsReviewing(true);
+    }
   };
 
   const handleCancel = () => {
@@ -36,7 +41,30 @@ const Forms = ({ savedData, onSave }) => {
   };
 
   // render the review element if we get to the last form
-  if (formIndex > 3) return <Review />;
+  if (formIndex > 3) {
+    // handle a form edit
+    const handleEdit = (stepId) => {
+      setFormIndex(stepId);
+      setIsReviewing(false);
+    };
+
+    // handle submit within review
+    const handleSubmit = (e) => {
+      e.preventDefault();
+
+      const reveiewForm = e.currentTarget;
+      const CVdata = new FormData(reveiewForm);
+      onSave(CVdata);
+    };
+
+    return (
+      <Review
+        savedData={savedData}
+        onEditStep={handleEdit}
+        onSubmit={handleSubmit}
+      />
+    );
+  }
 
   // render the main element if try to go back from the first form
   if (formIndex < 1) return <Main />;
