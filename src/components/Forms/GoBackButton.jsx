@@ -1,8 +1,8 @@
-const GoBackButton = () => {
+const GoBackButton = ({ onCancel }) => {
   return (
-    <a href="/" className="btn btn-go-back">
+    <button type="button" className="btn btn-go-back" onClick={onCancel}>
       Go back
-    </a>
+    </button>
   );
 };
 

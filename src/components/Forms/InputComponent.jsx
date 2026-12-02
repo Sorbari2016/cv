@@ -4,6 +4,7 @@ import { createCamelCase } from "../../utilities/utility";
 const InputControl = ({ label, type, value, onChange }) => {
   const [error, setError] = useState("");
   const [isValidated, setIsValidated] = useState(false);
+  const [isFocused, setIsFocused] = useState(false);
 
   // use camelCase for labels that contain more than one word
   let nameValue = createCamelCase(label);
@@ -37,18 +38,31 @@ const InputControl = ({ label, type, value, onChange }) => {
 
   return (
     <div className="form-item">
-      <label htmlFor={label}>
+      <label htmlFor={nameValue}>
         <span className="required-indicator">* </span>
         {label}:
-        <input
-          type={type}
-          id={nameValue}
-          name={nameValue}
-          value={value}
-          onChange={onChange}
-          onBlur={handleValidation}
-          required
-        />
+        {type === "textarea" ? (
+          <textarea
+            name={nameValue}
+            value={value || ""}
+            id={nameValue}
+            onBlur={handleValidation}
+            onChange={onChange}
+            onFocus={() => setIsFocused(true)}
+            rows={isFocused ? 3 : 1}
+            required
+          ></textarea>
+        ) : (
+          <input
+            type={type}
+            id={nameValue}
+            name={nameValue}
+            value={value || ""}
+            onBlur={handleValidation}
+            onChange={onChange}
+            required
+          />
+        )}
         {/* conditionally render info elements */}
         {isValidated && !error && <span className="valid-indicator">✔️</span>}
       </label>

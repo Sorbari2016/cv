@@ -1,0 +1,57 @@
+import { useState } from "react";
+import { forms } from "../utilities/utility.js";
+import Form from "./Forms/Form.jsx";
+import Review from "./Forms/Review.jsx";
+import Main from "./Main.jsx";
+
+const Forms = ({ savedData, onSave }) => {
+  const [formIndex, setFormIndex] = useState(1);
+  const [errorMessage, setErrorMessage] = useState("");
+  const currentForm = forms.getFormById(formIndex); // derived
+
+  const handleSubmit = (e) => {
+    // prevent default behaviour
+    e.preventDefault();
+
+    const form = e.currentTarget;
+
+    // check if form is validated
+    if (!form.checkValidity()) {
+      setErrorMessage("Some required fields are empty");
+      return;
+    }
+
+    setErrorMessage("");
+
+    // get form data
+    const formData = new FormData(form);
+    const newInfo = Object.fromEntries(formData.entries());
+    onSave(formIndex, newInfo);
+    setFormIndex((prevIndex) => prevIndex + 1);
+  };
+
+  const handleCancel = () => {
+    setErrorMessage("");
+    setFormIndex((prevIndex) => prevIndex - 1);
+  };
+
+  // render the review element if we get to the last form
+  if (formIndex > 3) return <Review />;
+
+  // render the main element if try to go back from the first form
+  if (formIndex < 1) return <Main />;
+
+  return (
+    <Form
+      key={formIndex}
+      title={currentForm.title}
+      formControls={currentForm.controls}
+      initialData={savedData[formIndex]}
+      onFormSubmit={handleSubmit}
+      onCancel={handleCancel}
+      error={errorMessage}
+    />
+  );
+};
+
+export default Forms;
