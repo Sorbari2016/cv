@@ -68,7 +68,7 @@ forms.addFormControl(1, "Name", "text");
 forms.addFormControl(1, "Email", "email");
 forms.addFormControl(1, "Phone", "text");
 
-forms.addForm("Educational Experience");
+forms.addForm("Education & Training");
 forms.addFormControl(2, "School", "text");
 forms.addFormControl(2, "Degree", "text");
 forms.addFormControl(2, "Year of Completion", "date");
