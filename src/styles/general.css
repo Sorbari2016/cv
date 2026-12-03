@@ -1,5 +1,6 @@
 /* Create General CSS Rules */
 
+/* VARIABLES */
 :root {
   --bg-main: #f5f3ef;
   --bg-surface: #ffffff;
@@ -52,202 +53,164 @@ body {
   flex-direction: column;
 }
 
-/* General style for forms, & Message */
-.auth-form,
-main > form {
+/* FORMS */
+.cv-form,
+main > form.cv-form {
   background: var(--bg-surface);
   border: 1px solid rgba(44, 42, 38, 0.08);
   box-shadow: var(--shadow-deep);
   border-radius: var(--radius-lg);
-  padding: 2rem 1.75rem;
+  padding: 2.25rem 2rem;
   width: 100%;
-  max-width: 440px;
+  max-width: 480px;
   margin: 2rem auto;
 }
 
-main > form:has(textarea) {
-  max-width: 700px;
-}
-
-.auth-form h2,
-main > form h1 {
-  font-size: 1.75rem;
+.form-title {
+  font-size: 1.65rem;
   font-weight: 700;
   text-align: center;
-  letter-spacing: -0.5px;
+  letter-spacing: -0.4px;
   margin-bottom: 2rem;
   color: var(--text-dark);
 }
 
-.form-group {
-  margin-bottom: 1.5rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
+.form-item {
+  margin-bottom: 1.35rem;
+  position: relative;
 }
 
-.form-group label {
-  font-size: 0.85rem;
+.form-item label {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.82rem;
   font-weight: 600;
   color: var(--text-muted);
   text-transform: uppercase;
   letter-spacing: 0.5px;
 }
 
-.form-group label span {
-  color: var(--color-danger);
+.required-indicator {
+  color: #c45c4a;
+  font-weight: 700;
+  margin-right: 2px;
 }
 
-.double-input {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1rem;
-  margin-bottom: 1.25rem;
+.form-item input,
+.form-item textarea {
+  width: 100%;
+  padding: 0.85rem 1rem;
+  font-size: 0.98rem;
+  font-family: inherit;
+  color: var(--text-main);
+  background: #faf9f7;
+  border: 1.5px solid rgba(44, 42, 38, 0.12);
+  border-radius: var(--radius-md);
+  transition: var(--transition-smooth);
+  appearance: none;
 }
 
-input::placeholder,
-textarea::placeholder {
-  color: var(--text-muted);
-  opacity: 0.75;
+.form-item input:hover,
+.form-item textarea:hover {
+  border-color: rgba(166, 133, 74, 0.35);
+  background: #ffffff;
 }
 
-input:focus,
-textarea:focus {
+.form-item input:focus,
+.form-item textarea:focus {
   outline: none;
   border-color: var(--accent-cyan);
-  background-color: #ffffff;
-  box-shadow: 0 0 0 3px rgba(184, 151, 90, 0.18);
+  background: #ffffff;
+  box-shadow: 0 0 0 3.5px rgba(184, 151, 90, 0.18);
 }
 
-textarea {
-  min-height: 160px;
+.form-item input::placeholder,
+.form-item textarea::placeholder {
+  color: #a39e96;
+  opacity: 1;
+}
+
+.form-item textarea {
+  min-height: 110px;
   resize: vertical;
+  line-height: 1.5;
 }
 
-/* Native Buttons Styling across form elements */
-.auth-form button[type="submit"],
-main > form button[type="submit"] {
-  width: 100%;
-  background: var(--accent-blue);
-  color: #ffffff;
-  border: none;
-  padding: 0.9rem;
-  font-size: 1rem;
-  font-weight: 600;
-  border-radius: var(--radius-md);
-  cursor: pointer;
-  margin-top: 1rem;
-  transition: var(--transition-smooth);
+/* VALIDATION */
+.form-item input:user-valid,
+.form-item textarea:user-valid {
+  border-color: #6b9b6e;
 }
 
-.auth-form button[type="submit"]:hover,
-main > form button[type="submit"]:hover {
-  background: var(--accent-hover);
-  box-shadow: 0 4px 12px rgba(184, 151, 90, 0.25);
+.form-item input:user-invalid:not(:placeholder-shown),
+.form-item textarea:user-invalid:not(:placeholder-shown) {
+  border-color: #c45c4a;
 }
 
-/* Secondary Actions / Form Navigation controls */
-.form-actions {
+.valid-indicator {
+  position: absolute;
+  right: 12px;
+  top: 18px;
+  font-size: 0.9rem;
+  color: #6b9b6e;
+  pointer-events: none;
+}
+
+.error-message {
+  display: block;
+  margin-top: 0.4rem;
+  font-size: 0.82rem;
+  color: #c45c4a;
+  font-weight: 500;
+  text-align: center;
+}
+
+/* BUTTONS */
+.form-action {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  margin-top: 1.5rem;
+  margin-top: 2rem;
+  padding-top: 0.5rem;
 }
 
-.form-actions button[type="submit"] {
-  width: auto;
-  margin-top: 0;
-  padding: 0.85rem 2rem;
-}
-
-.btn.go-back,
-.btn-cancel {
-  color: var(--text-muted);
-  font-size: 0.95rem;
-  padding: 0.85rem 1.5rem;
-  border-radius: var(--radius-md);
-  transition: var(--transition-smooth);
-}
-
-.btn.go-back:hover,
-.btn-cancel:hover {
-  color: var(--text-main);
-  background: rgba(44, 42, 38, 0.05);
-}
-
-.auth-link {
-  display: block;
-  text-align: center;
-  font-size: 0.9rem;
-  color: var(--text-muted);
-  margin-top: 1.25rem;
-  text-decoration: none;
-  transition: var(--transition-smooth);
-}
-
-.auth-link:hover {
-  color: var(--accent-hover);
-}
-
-.btn-create {
+.btn-go-back {
   background: transparent;
-  color: var(--accent-cyan);
-  border: 1px solid rgba(184, 151, 90, 0.4);
-  padding: 0.75rem 1.5rem;
+  color: var(--text-muted);
+  border: 1.5px solid rgba(44, 42, 38, 0.15);
+  padding: 0.75rem 1.4rem;
+  font-size: 0.95rem;
   font-weight: 600;
   border-radius: var(--radius-md);
-  text-decoration: none;
+  cursor: pointer;
   transition: var(--transition-smooth);
 }
 
-.btn-add:hover {
-  background: rgba(184, 151, 90, 0.08);
-  border-color: var(--accent-cyan);
-  box-shadow: 0 0 12px rgba(184, 151, 90, 0.12);
+.btn-go-back:hover {
+  background: rgba(44, 42, 38, 0.04);
+  color: var(--text-main);
+  border-color: rgba(44, 42, 38, 0.25);
 }
 
-/* General styling for errors */
-.info-box {
-  margin: 1.25rem 0;
+.cv-form button[type="submit"] {
+  background: var(--accent-blue);
+  color: white;
+  border: none;
+  padding: 0.8rem 2rem;
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: var(--transition-smooth);
+  box-shadow: 0 2px 8px rgba(166, 133, 74, 0.2);
 }
 
-.error-msg {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-}
-
-.error-list {
-  background: rgba(220, 38, 38, 0.08);
-  border-left: 3px solid var(--color-danger);
-  padding: 0.6rem 1rem;
-  border-radius: 4px;
-}
-
-.error-list small {
-  color: #b91c1c;
-  font-size: 0.85rem;
-  font-weight: 500;
-}
-
-/* Custom Uniform Scrollbar Setup */
-::-webkit-scrollbar {
-  width: 8px;
-}
-
-::-webkit-scrollbar-track {
-  background: var(--bg-main);
-}
-
-::-webkit-scrollbar-thumb {
-  background: #d4cfc7;
-  border-radius: 4px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: #c0b9ae;
+.cv-form button[type="submit"]:hover {
+  background: var(--accent-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px rgba(166, 133, 74, 0.3);
 }
 
 /* Mobile responsiveness */
@@ -256,15 +219,25 @@ main > form button[type="submit"]:hover {
     padding: 1rem 0.75rem;
   }
 
-  .double-input {
-    grid-template-columns: 1fr;
+  .cv-form,
+  main > form.cv-form {
+    padding: 1.75rem 1.35rem;
+    margin: 1.25rem auto;
+  }
+
+  .form-title {
+    font-size: 1.45rem;
+    margin-bottom: 1.6rem;
+  }
+
+  .form-action {
+    flex-direction: column-reverse;
     gap: 0.75rem;
   }
 
-  .auth-form,
-  main > form {
-    padding: 1.5rem 1.25rem;
-    margin: 1rem auto;
-    border-radius: var(--radius-md);
+  .btn-go-back,
+  .cv-form button[type="submit"] {
+    width: 100%;
+    justify-content: center;
   }
 }

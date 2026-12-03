@@ -22,7 +22,7 @@ main:has(#hero) {
 #hero .left {
   display: flex;
   flex-direction: column;
-  gap: 1.25rem;
+  gap: 1.1em;
 }
 
 #hero .eyebrow {
@@ -55,7 +55,7 @@ main:has(#hero) {
   align-items: center;
   justify-content: center;
   width: fit-content;
-  margin-top: 0.5rem;
+  margin-top: 0.75rem;
   padding: 1rem 2rem;
   background: var(--accent-blue);
   color: #fff;
