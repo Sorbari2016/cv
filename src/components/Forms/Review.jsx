@@ -5,8 +5,9 @@ import emailIcon from "../../assets/icons/email-icon.png";
 import phoneIcon from "../../assets/icons/phone-icon.png";
 import startOverIcon from "../../assets/icons/start-over-icon.png";
 import deleteIcon from "../../assets/icons/delete-icon.png";
+import { useState } from "react";
 
-const Review = ({ savedData = {}, onEditStep, onSubmit }) => {
+const Review = ({ savedData = {}, onEditStep, onSubmit, onLoading }) => {
   // safe destructuring with defaults
   const { name = "", email = "", phone = "" } = savedData[1] || {};
   const {
@@ -126,14 +127,16 @@ const Review = ({ savedData = {}, onEditStep, onSubmit }) => {
               <section key={section.id} className="review-section">
                 <div className="review-section-header">
                   <h2>{section.title}</h2>
-                  <button
-                    type="button"
-                    className="btn btn-edit"
-                    onClick={() => onEditStep(section.id)}
-                  >
-                    <img src={editIcon} alt="" width={18} height={18} />
-                    Edit
-                  </button>
+                  {!onLoading && (
+                    <button
+                      type="button"
+                      className="btn btn-edit"
+                      onClick={() => onEditStep(section.id)}
+                    >
+                      <img src={editIcon} alt="" width={18} height={18} />
+                      Edit
+                    </button>
+                  )}
                 </div>
 
                 <dl className="review-details">
@@ -156,6 +159,7 @@ const Review = ({ savedData = {}, onEditStep, onSubmit }) => {
               type="button"
               className="btn btn-secondary"
               onClick={() => onEditStep(1)}
+              disabled={onLoading}
             >
               <img src={startOverIcon} alt="" width={18} height={18} />
               Start Over
@@ -165,13 +169,18 @@ const Review = ({ savedData = {}, onEditStep, onSubmit }) => {
               type="button"
               className="btn btn-danger"
               onClick={() => onEditStep(-1)}
+              disabled={onLoading}
             >
               <img src={deleteIcon} alt="" width={18} height={18} />
               Delete
             </button>
 
-            <button type="submit" className="btn btn-primary">
-              Generate CV
+            <button
+              type="submit"
+              className="btn btn-primary"
+              disabled={onLoading}
+            >
+              {onLoading ? "Generating PDF..." : "Download PDF"}
             </button>
           </div>
         </form>

@@ -251,6 +251,27 @@
   box-shadow: 0 4px 12px rgba(166, 133, 74, 0.25);
 }
 
+/* DISABLE RULES */
+button:disabled {
+  cursor: not-allowed;
+  pointer-events: none;
+  box-shadow: none;
+}
+
+.btn-primary:disabled {
+  opacity: 0.45;
+}
+
+.btn-secondary:disabled {
+  background-color: #f3f1ed;
+  color: #a8a29e;
+}
+
+.btn-danger:disabled {
+  background-color: rgba(220, 38, 38, 0.04);
+  color: rgba(220, 38, 38, 0.4);
+}
+
 /* Responsive rules */
 @media (max-width: 900px) {
   .review {

@@ -9,6 +9,7 @@ const Forms = ({ savedData, onSave }) => {
   const [errorMessage, setErrorMessage] = useState("");
   const currentForm = forms.getFormById(formIndex); // derived
   const [isReviewing, setIsReviewing] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
 
   const handleSubmit = (e) => {
     // prevent default behaviour
@@ -60,6 +61,8 @@ const Forms = ({ savedData, onSave }) => {
       const reveiewForm = e.currentTarget;
       const CVdata = new FormData(reveiewForm);
       onSave(CVdata);
+      setIsLoading(true);
+      console.log(isLoading);
     };
 
     return (
@@ -67,6 +70,7 @@ const Forms = ({ savedData, onSave }) => {
         savedData={savedData}
         onEditStep={handleEdit}
         onSubmit={handleSubmit}
+        onLoading={isLoading}
       />
     );
   }
