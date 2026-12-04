@@ -5,7 +5,7 @@ import emailIcon from "../../assets/icons/email-icon.png";
 import phoneIcon from "../../assets/icons/phone-icon.png";
 import startOverIcon from "../../assets/icons/start-over-icon.png";
 import deleteIcon from "../../assets/icons/delete-icon.png";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 const Review = ({
   savedData = {},
@@ -15,19 +15,37 @@ const Review = ({
   setToast,
 }) => {
   // safe destructuring with defaults
-  const { name = "", email = "", phone = "" } = savedData[1] || {};
+  const {
+    name = "",
+    email = "",
+    phone = "",
+    address = "",
+  } = savedData[1] || {};
+  const { photo = null, summary = "" } = savedData[2] || {};
   const {
     school = "",
     degree = "",
     yearOfCompletion = "",
-  } = savedData[2] || {};
+  } = savedData[3] || {};
   const {
     title = "",
     company = "",
     responsibilities = "",
     startDate = "",
     endDate = "",
-  } = savedData[3] || {};
+  } = savedData[4] || {};
+
+  const [photoUrl, setPhotoUrl] = useState(null);
+
+  // we use createObjectURL, & revokeObjectURL in in retrieving or rendering photos in File object format
+  useEffect(() => {
+    if (photo instanceof File) {
+      const objectUrl = URL.createObjectURL(photo);
+      setPhotoUrl(objectUrl);
+      return () => URL.revokeObjectURL(objectUrl);
+    }
+    setPhotoUrl(typeof photo === "string" ? photo : null);
+  }, [photo]);
 
   return (
     <div className="review">
@@ -35,35 +53,29 @@ const Review = ({
       <div className="document-preview">
         <article className="cv-page">
           <section className="basic-info">
-            <div className="photo-container">
-              <img
-                src="#"
-                alt={name || "Candidate photo"}
-                className="candidate-img"
-              />
-            </div>
+            {photoUrl && (
+              <div className="photo-container">
+                <img
+                  src={photoUrl}
+                  alt={name || "Candidate photo"}
+                  className="candidate-img"
+                />
+              </div>
+            )}
             <div className="section-details">
               <h1 className="candidate-name">{name || "Your Name"}</h1>
               <ul className="contact-list">
                 <li className="contact-item">
                   <img src={addressIcon} alt="" className="icon" />
-                  <span>Address not provided</span>
+                  <span>{address}</span>
                 </li>
                 <li className="contact-item">
                   <img src={phoneIcon} alt="" className="icon" />
-                  {phone ? (
-                    <a href={`tel:${phone}`}>{phone}</a>
-                  ) : (
-                    <span>Phone not provided</span>
-                  )}
+                  <a href={`tel:${phone}`}>{phone}</a>
                 </li>
                 <li className="contact-item">
                   <img src={emailIcon} alt="" className="icon" />
-                  {email ? (
-                    <a href={`mailto:${email}`}>{email}</a>
-                  ) : (
-                    <span>Email not provided</span>
-                  )}
+                  <a href={`mailto:${email}`}>{email}</a>
                 </li>
               </ul>
             </div>
@@ -73,7 +85,7 @@ const Review = ({
 
           <section className="summary">
             <h4 className="section-title">Summary</h4>
-            <p className="summary-text">No summary provided yet.</p>
+            <p className="summary-text">{summary}</p>
           </section>
 
           <section className="education">
@@ -148,10 +160,21 @@ const Review = ({
                 <dl className="review-details">
                   {section.controls.map((control) => {
                     const key = createCamelCase(control.label);
+                    const value = sectionData[key];
+                    const isFile = value instanceof File; // check if data instance of File
                     return (
                       <div key={key} className="review-item">
                         <dt>{control.label}</dt>
-                        <dd>{sectionData[key] || <em>Not provided</em>}</dd>
+                        {/* render conditionally, if a file or not */}
+                        <dd>
+                          {isFile ? (
+                            <span>{value.name}</span>
+                          ) : value ? (
+                            value
+                          ) : (
+                            <em>Not provided</em>
+                          )}
+                        </dd>
                       </div>
                     );
                   })}

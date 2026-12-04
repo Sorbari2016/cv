@@ -32,7 +32,7 @@ const Forms = ({ savedData, onSave }) => {
     onSave(formIndex, newInfo);
     setFormIndex((prevIndex) => prevIndex + 1);
 
-    if (formIndex === 3) {
+    if (formIndex === 4) {
       setIsReviewing(true);
     }
   };
@@ -48,7 +48,7 @@ const Forms = ({ savedData, onSave }) => {
   };
 
   // render the review element if we get to the last form
-  if (formIndex > 3) {
+  if (formIndex > 4) {
     // handle a form edit
     const handleEdit = (stepId) => {
       setFormIndex(stepId);
