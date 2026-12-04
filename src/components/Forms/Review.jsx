@@ -7,7 +7,13 @@ import startOverIcon from "../../assets/icons/start-over-icon.png";
 import deleteIcon from "../../assets/icons/delete-icon.png";
 import { useState } from "react";
 
-const Review = ({ savedData = {}, onEditStep, onSubmit, onLoading }) => {
+const Review = ({
+  savedData = {},
+  onEditStep,
+  onSubmit,
+  onLoading,
+  setToast,
+}) => {
   // safe destructuring with defaults
   const { name = "", email = "", phone = "" } = savedData[1] || {};
   const {
@@ -184,6 +190,11 @@ const Review = ({ savedData = {}, onEditStep, onSubmit, onLoading }) => {
             </button>
           </div>
         </form>
+        {setToast && (
+          <div className={`toast show`}>
+            Your CV is ready! Save as PDF in the print dialog.
+          </div>
+        )}
       </div>
     </div>
   );

@@ -10,6 +10,7 @@ const Forms = ({ savedData, onSave }) => {
   const currentForm = forms.getFormById(formIndex); // derived
   const [isReviewing, setIsReviewing] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
+  const [showToast, setShowToast] = useState(false);
 
   const handleSubmit = (e) => {
     // prevent default behaviour
@@ -58,11 +59,32 @@ const Forms = ({ savedData, onSave }) => {
     const handleSubmit = (e) => {
       e.preventDefault();
 
+      // get data
       const reveiewForm = e.currentTarget;
       const CVdata = new FormData(reveiewForm);
+
+      // save data
       onSave(CVdata);
+      // toggle isLoading state
       setIsLoading(true);
-      console.log(isLoading);
+
+      // create a custom name of the pdf document
+      const { name: fullName } = savedData[1];
+      const originalTitle = document.title;
+      document.title = `${fullName.trim().replace(/\s+/g, "_")}_CV`;
+
+      setTimeout(() => {
+        // set confirmation toast
+        setShowToast(true);
+        setTimeout(() => {
+          window.print(); // Native Print-to-PDF using your @media print CSS
+
+          // restore state & title
+          document.title = originalTitle;
+          setIsLoading(false);
+          setShowToast(false);
+        }, 3000);
+      }, 2000);
     };
 
     return (
@@ -71,6 +93,7 @@ const Forms = ({ savedData, onSave }) => {
         onEditStep={handleEdit}
         onSubmit={handleSubmit}
         onLoading={isLoading}
+        setToast={showToast}
       />
     );
   }
