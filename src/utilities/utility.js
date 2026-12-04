@@ -91,49 +91,49 @@ const createCamelCase = (str) => {
 };
 
 // Create validation methods
-function validateField(field, errEl, valEl) {
-  if (!field) {
-    console.warn("Element not found");
-    return false;
-  }
+// function validateField(field, errEl, valEl) {
+//   if (!field) {
+//     console.warn("Element not found");
+//     return false;
+//   }
 
-  const label = field.id
-    ? field.id[0].toUpperCase() + field.id.slice(1)
-    : "Label";
+//   const label = field.id
+//     ? field.id[0].toUpperCase() + field.id.slice(1)
+//     : "Label";
 
-  // clear previous custom message
-  field.setCustomValidity("");
+//   // clear previous custom message
+//   field.setCustomValidity("");
 
-  // built-in validity checks with custom messages
-  if (field.validity.valueMissing) {
-    field.setCustomValidity(`${label} is required`);
-  } else if (field.validity.typeMismatch) {
-    field.setCustomValidity(`Please enter a valid ${label}`);
-  } else if (field.validity.tooShort) {
-    field.setCustomValidity(`${label} is too short`);
-  } else if (field.validity.tooLong) {
-    field.setCustomValidity(`${label} is too long`);
-  } else if (field.validity.patternMismatch) {
-    field.setCustomValidity(`${label} does not match the required pattern`);
-  }
+//   // built-in validity checks with custom messages
+//   if (field.validity.valueMissing) {
+//     field.setCustomValidity(`${label} is required`);
+//   } else if (field.validity.typeMismatch) {
+//     field.setCustomValidity(`Please enter a valid ${label}`);
+//   } else if (field.validity.tooShort) {
+//     field.setCustomValidity(`${label} is too short`);
+//   } else if (field.validity.tooLong) {
+//     field.setCustomValidity(`${label} is too long`);
+//   } else if (field.validity.patternMismatch) {
+//     field.setCustomValidity(`${label} does not match the required pattern`);
+//   }
 
-  const isValid = field.checkValidity();
+//   const isValid = field.checkValidity();
 
-  if (isValid) {
-    if (valEl) valEl.textContent = "✔";
-    if (errEl) {
-      errEl.classList.remove("error");
-      errEl.textContent = "";
-    }
-  } else {
-    if (valEl) valEl.textContent = "";
-    if (errEl) {
-      errEl.classList.add("error");
-      errEl.textContent = field.validationMessage;
-    }
-  }
+//   if (isValid) {
+//     if (valEl) valEl.textContent = "✔";
+//     if (errEl) {
+//       errEl.classList.remove("error");
+//       errEl.textContent = "";
+//     }
+//   } else {
+//     if (valEl) valEl.textContent = "";
+//     if (errEl) {
+//       errEl.classList.add("error");
+//       errEl.textContent = field.validationMessage;
+//     }
+//   }
 
-  return isValid;
-}
+//   return isValid;
+// }
 
 export { forms, createCamelCase };

@@ -11,6 +11,7 @@ const Form = ({
   onFormSubmit,
   onCancel,
   error,
+  onClearError,
 }) => {
   const [inputValue, setInputValue] = useState(() =>
     formControls.reduce((accumulator, controller) => {
@@ -21,12 +22,18 @@ const Form = ({
   );
 
   const handleChange = (e) => {
-    const { name, value } = e.target;
+    // also get the form
+    const { name, value, form } = e.target;
 
     setInputValue((prev) => ({
       ...prev,
       [name]: value,
     }));
+
+    // clear error when all fields pass validation
+    if (error && form?.checkValidity()) {
+      onClearError();
+    }
   };
 
   return (

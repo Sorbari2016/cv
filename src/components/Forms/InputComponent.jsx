@@ -13,7 +13,7 @@ const InputControl = ({ label, type, value, onChange }) => {
   const handleValidation = (e) => {
     const field = e.target;
     const fieldLabel = field
-      ? field.id[0].toUpperCase() + field.id.slice(1)
+      ? field.closest("label").textContent.match(/[A-Za-z]+(?:\s+[A-Za-z]+)*/)
       : "Field";
     const validity = field.validity;
 

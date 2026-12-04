@@ -40,6 +40,11 @@ const Forms = ({ savedData, onSave }) => {
     setFormIndex((prevIndex) => prevIndex - 1);
   };
 
+  // method to clear error after validation
+  const handleClearError = () => {
+    setErrorMessage("");
+  };
+
   // render the review element if we get to the last form
   if (formIndex > 3) {
     // handle a form edit
@@ -78,6 +83,7 @@ const Forms = ({ savedData, onSave }) => {
       onFormSubmit={handleSubmit}
       onCancel={handleCancel}
       error={errorMessage}
+      onClearError={handleClearError}
     />
   );
 };
