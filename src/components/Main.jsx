@@ -1,6 +1,6 @@
 import { useState } from "react";
 import Hero from "./Hero";
-import Forms from "./Forms";
+import FormsManager from "./FormsManager";
 
 const Main = () => {
   // stored the click state of the cta button
@@ -12,11 +12,8 @@ const Main = () => {
     setIsClicked((prev) => !prev);
   };
 
-  console.log(information);
-
   // handle form submission
   const handleSave = (stepIndex, newInfo) => {
-    console.log(stepIndex);
     // save data
     setInformation((prevInfo) => ({
       ...prevInfo,
@@ -24,10 +21,20 @@ const Main = () => {
     }));
   };
 
+  // create a handle resetting of entire information
+  const handleReset = (stepIndex) => {
+    setInformation({});
+  };
+
   return (
     <main>
       {isClicked ? (
-        <Forms savedData={information} onSave={handleSave} />
+        <FormsManager
+          savedData={information}
+          onSave={handleSave}
+          onExit={() => setIsClicked(false)}
+          onReset={handleReset}
+        />
       ) : (
         <Hero onClick={handleClick} />
       )}

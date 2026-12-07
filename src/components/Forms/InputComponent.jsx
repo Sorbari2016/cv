@@ -13,7 +13,9 @@ const InputControl = ({ label, type, value, onChange }) => {
   const handleValidation = (e) => {
     const field = e.target;
     const fieldLabel = field
-      ? field.closest("label").textContent.match(/[A-Za-z]+(?:\s+[A-Za-z]+)*/)
+      ? field
+          .closest("label")
+          .textContent.match(/[A-Za-z]+(?:\s+[A-Za-z]+)*/)?.[0]
       : "Field";
     const validity = field.validity;
 

@@ -21,10 +21,7 @@ class Form {
     let newControl = new FormControl(label, type);
     this.controls.push(newControl);
   }
-
-  getControls() {
-    return this.controls;
-  }
+  // remove getControl methods, as it is not really need!
 }
 
 class FormsManager {
@@ -62,32 +59,32 @@ class FormsManager {
   }
 }
 
-const forms = new FormsManager();
+const formsManager = new FormsManager();
 // General Information
-forms.addForm("General Information");
-forms.addFormControl(1, "Name", "text");
-forms.addFormControl(1, "Email", "email");
-forms.addFormControl(1, "Phone", "text");
-forms.addFormControl(1, "Address", "text");
+formsManager.addForm("General Information");
+formsManager.addFormControl(1, "Name", "text");
+formsManager.addFormControl(1, "Email", "email");
+formsManager.addFormControl(1, "Phone", "text");
+formsManager.addFormControl(1, "Address", "text");
 
 // Summary form
-forms.addForm("Summary");
-forms.addFormControl(2, "Photo", "file");
-forms.addFormControl(2, "Summary", "textarea");
+formsManager.addForm("Summary");
+formsManager.addFormControl(2, "Photo", "file");
+formsManager.addFormControl(2, "Summary", "textarea");
 
 // Education & Training
-forms.addForm("Education & Training");
-forms.addFormControl(3, "School", "text");
-forms.addFormControl(3, "Degree", "text");
-forms.addFormControl(3, "Year of Completion", "date");
+formsManager.addForm("Education & Training");
+formsManager.addFormControl(3, "School", "text");
+formsManager.addFormControl(3, "Degree", "text");
+formsManager.addFormControl(3, "Year of Completion", "date");
 
 // Work History / Professional Experience
-forms.addForm("Work History | Professional Experience");
-forms.addFormControl(4, "Company", "text");
-forms.addFormControl(4, "Title", "text");
-forms.addFormControl(4, "Responsibilities", "textarea");
-forms.addFormControl(4, "Start Date", "date");
-forms.addFormControl(4, "End Date", "date");
+formsManager.addForm("Work History | Professional Experience");
+formsManager.addFormControl(4, "Company", "text");
+formsManager.addFormControl(4, "Title", "text");
+formsManager.addFormControl(4, "Responsibilities", "textarea");
+formsManager.addFormControl(4, "Start Date", "date");
+formsManager.addFormControl(4, "End Date", "date");
 
 // Create a method to make a string of words camelCase
 const createCamelCase = (str) => {
@@ -99,4 +96,4 @@ const createCamelCase = (str) => {
     );
 };
 
-export { forms, createCamelCase };
+export { formsManager, createCamelCase };

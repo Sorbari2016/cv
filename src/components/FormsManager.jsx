@@ -1,13 +1,13 @@
 import { useState } from "react";
-import { forms } from "../utilities/utility.js";
+import { formsManager } from "../utilities/utility.js";
 import Form from "./Forms/Form.jsx";
 import Review from "./Forms/Review.jsx";
 import Main from "./Main.jsx";
 
-const Forms = ({ savedData, onSave }) => {
+const FormsManager = ({ savedData, onSave, onExit, onReset }) => {
   const [formIndex, setFormIndex] = useState(1);
   const [errorMessage, setErrorMessage] = useState("");
-  const currentForm = forms.getFormById(formIndex); // derived
+  const currentForm = formsManager.getFormById(formIndex); // derived
   const [isReviewing, setIsReviewing] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [showToast, setShowToast] = useState(false);
@@ -32,7 +32,7 @@ const Forms = ({ savedData, onSave }) => {
     onSave(formIndex, newInfo);
     setFormIndex((prevIndex) => prevIndex + 1);
 
-    if (formIndex === 4) {
+    if (formIndex === formsManager.forms.length) {
       setIsReviewing(true);
     }
   };
@@ -47,12 +47,19 @@ const Forms = ({ savedData, onSave }) => {
     setErrorMessage("");
   };
 
-  // render the review element if we get to the last form
-  if (formIndex > 4) {
+  // render the Review component, if form index is bigger than the total forms
+  if (formIndex > formsManager.forms.length) {
     // handle a form edit
     const handleEdit = (stepId) => {
       setFormIndex(stepId);
       setIsReviewing(false);
+    };
+
+    // create a method to handle start over
+    const handleStartOver = (stepIndex) => {
+      setFormIndex(stepIndex);
+
+      onReset(stepIndex);
     };
 
     // handle submit within review
@@ -63,14 +70,23 @@ const Forms = ({ savedData, onSave }) => {
       const reveiewForm = e.currentTarget;
       const CVdata = new FormData(reveiewForm);
 
-      // save data
-      onSave(CVdata);
       // toggle isLoading state
       setIsLoading(true);
 
       // create a custom name of the pdf document
       const { name: fullName } = savedData[1];
       const originalTitle = document.title;
+
+      // register a one-time 'afterprint' listener before calling windpw.print()
+      window.addEventListener(
+        "afterprint",
+        () => {
+          document.title = originalTitle;
+        },
+        { once: true },
+      );
+
+      // check document title before actually printing
       document.title = `${fullName.trim().replace(/\s+/g, "_")}_CV`;
 
       setTimeout(() => {
@@ -93,13 +109,13 @@ const Forms = ({ savedData, onSave }) => {
         onEditStep={handleEdit}
         onSubmit={handleSubmit}
         onLoading={isLoading}
-        setToast={showToast}
+        showToast={showToast}
+        onReset={() => handleStartOver(1)}
       />
     );
   }
 
-  // render the main element if try to go back from the first form
-  if (formIndex < 1) return <Main />;
+  if (!formIndex) onExit(); // let the Main component control the return to homepage
 
   return (
     <Form
@@ -115,4 +131,4 @@ const Forms = ({ savedData, onSave }) => {
   );
 };
 
-export default Forms;
+export default FormsManager;

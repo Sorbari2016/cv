@@ -1,4 +1,4 @@
-import { createCamelCase, forms } from "../../utilities/utility.js";
+import { createCamelCase, formsManager } from "../../utilities/utility.js";
 import editIcon from "../../assets/icons/edit-icon.png";
 import addressIcon from "../../assets/icons/address-icon.png";
 import emailIcon from "../../assets/icons/email-icon.png";
@@ -12,7 +12,8 @@ const Review = ({
   onEditStep,
   onSubmit,
   onLoading,
-  setToast,
+  showToast,
+  onReset,
 }) => {
   // safe destructuring with defaults
   const {
@@ -40,9 +41,9 @@ const Review = ({
   // we use createObjectURL, & revokeObjectURL in in retrieving or rendering photos in File object format
   useEffect(() => {
     if (photo instanceof File) {
-      const objectUrl = URL.createObjectURL(photo);
+      const objectUrl = URL.createObjectURL(photo); // createObjectURL creates a temporary URL representing that file
       setPhotoUrl(objectUrl);
-      return () => URL.revokeObjectURL(objectUrl);
+      return () => URL.revokeObjectURL(objectUrl); // revokeObjectURL the removes temporary URL created, so that too memory isnt used
     }
     setPhotoUrl(typeof photo === "string" ? photo : null);
   }, [photo]);
@@ -138,7 +139,7 @@ const Review = ({
             <p>Please check your details below before generating your CV.</p>
           </header>
 
-          {forms.forms.map((section) => {
+          {formsManager.forms.map((section) => {
             const sectionData = savedData[section.id] || {};
 
             return (
@@ -187,7 +188,7 @@ const Review = ({
             <button
               type="button"
               className="btn btn-secondary"
-              onClick={() => onEditStep(1)}
+              onClick={onReset}
               disabled={onLoading}
             >
               <img src={startOverIcon} alt="" width={18} height={18} />
@@ -197,7 +198,7 @@ const Review = ({
             <button
               type="button"
               className="btn btn-danger"
-              onClick={() => onEditStep(-1)}
+              onClick={() => onEditStep(0)}
               disabled={onLoading}
             >
               <img src={deleteIcon} alt="" width={18} height={18} />
@@ -213,7 +214,7 @@ const Review = ({
             </button>
           </div>
         </form>
-        {setToast && (
+        {showToast && (
           <div className={`toast show`}>
             Your CV is ready! Save as PDF in the print dialog.
           </div>

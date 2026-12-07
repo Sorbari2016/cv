@@ -31,9 +31,7 @@ const Form = ({
     }));
 
     // clear error when all fields pass validation
-    if (error && form?.checkValidity()) {
-      onClearError();
-    }
+    if (error && form?.checkValidity()) onClearError();
   };
 
   return (
