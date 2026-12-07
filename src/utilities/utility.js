@@ -76,6 +76,7 @@ formsManager.addFormControl(2, "Summary", "textarea");
 formsManager.addForm("Education & Training");
 formsManager.addFormControl(3, "School", "text");
 formsManager.addFormControl(3, "Degree", "text");
+formsManager.addFormControl(3, "Discipline", "text");
 formsManager.addFormControl(3, "Year of Completion", "date");
 
 // Work History / Professional Experience

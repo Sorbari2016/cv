@@ -26,6 +26,7 @@ const Review = ({
   const {
     school = "",
     degree = "",
+    discipline = "",
     yearOfCompletion = "",
   } = savedData[3] || {};
   const {
@@ -96,7 +97,7 @@ const Review = ({
                 <span className="school-name">{school || "—"}</span>
               </div>
               <div className="degree">
-                <span className="degree-title">{degree || "—"}</span>
+                <span className="degree-title">{`${degree || "—"} in ${discipline}`}</span>
               </div>
               <div className="year-of-completion">
                 {yearOfCompletion || "—"}
