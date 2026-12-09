@@ -110,6 +110,10 @@
   list-style: none;
 }
 
+.experience-item {
+  margin-bottom: 1rem;
+}
+
 .job-title {
   font-weight: 600;
   font-size: 0.9rem;
@@ -172,6 +176,12 @@
   gap: 0.55rem;
 }
 
+.experience-group {
+  margin-bottom: 1.5rem;
+  border-left: 2px solid var(--bg-main);
+  padding: 10px;
+}
+
 .review-item {
   display: grid;
   grid-template-columns: 140px 1fr;
@@ -193,6 +203,20 @@
 .review-item dd em {
   color: #999;
   font-style: italic;
+}
+
+.review-item-header {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  gap: 0.75rem;
+  font-size: 0.92rem;
+}
+
+.review-item:has(.review-action) {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  justify-content: space-between;
 }
 
 /* Buttons */
@@ -284,6 +308,21 @@ button:disabled {
   opacity: 1;
 }
 
+.review-section-footer {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.btn-add-exp:hover {
+  background: black;
+  color: var(--bg-surface);
+  transform: translateY(-1px);
+}
+
+.btn-add-exp:hover img {
+  display: none;
+}
+
 /* Responsive rules */
 @media (max-width: 900px) {
   .review {
@@ -303,7 +342,8 @@ button:disabled {
     padding: 1.4rem 1.2rem;
   }
 
-  .review-item {
+  .review-item,
+  .review-item-header {
     grid-template-columns: 1fr;
     gap: 0.15rem;
   }

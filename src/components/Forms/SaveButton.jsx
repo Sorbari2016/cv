@@ -1,5 +1,9 @@
-const SaveButton = () => {
-  return <button type="submit">Save</button>;
+const SaveButton = ({ onSave }) => {
+  return (
+    <button type="submit" onClick={onSave}>
+      Save
+    </button>
+  );
 };
 
 export default SaveButton;

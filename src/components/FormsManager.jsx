@@ -11,28 +11,67 @@ const FormsManager = ({ savedData, onSave, onExit, onReset }) => {
   const [isReviewing, setIsReviewing] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [showToast, setShowToast] = useState(false);
+  const [isAddingExperience, setIsAddingExperience] = useState(false);
+
+  // track if we are on the experience step, derived
+  const isExperienceStep = formIndex === formsManager.forms.length;
+
+  const handleAdd = () => {
+    setIsAddingExperience(true);
+  };
+
+  const handleSave = () => {
+    setIsAddingExperience(false);
+  };
 
   const handleSubmit = (e) => {
     // prevent default behaviour
     e.preventDefault();
 
+    // get form, & form data
     const form = e.currentTarget;
+    const formData = new FormData(form);
+    const newInfo = Object.fromEntries(formData.entries());
+
+    // check if all input in the current form are completely empty
+    const isFormCompletelyEmpty = Object.values(newInfo).every(
+      (val) => typeof val === "string" && val.trim() === "",
+    );
+
+    // check if user already has experience
+    const hasExp = Array.isArray(savedData[4]) && savedData[4].length;
+
+    // allow skipping on exp step, if there is atleast 1 exp
+    if (
+      isExperienceStep &&
+      !isAddingExperience &&
+      hasExp &&
+      isFormCompletelyEmpty
+    ) {
+      setErrorMessage("");
+      setFormIndex((prevIndex) => prevIndex + 1);
+      return;
+    }
 
     // check if form is validated
-    if (!form.checkValidity()) {
+    if (!form.checkValidity() && savedData[4]?.length > 0) {
       setErrorMessage("Some required fields are empty");
       return;
     }
 
+    // clear error message, & save info
     setErrorMessage("");
-
-    // get form data
-    const formData = new FormData(form);
-    const newInfo = Object.fromEntries(formData.entries());
     onSave(formIndex, newInfo);
-    setFormIndex((prevIndex) => prevIndex + 1);
 
-    if (formIndex === formsManager.forms.length) {
+    // check if trying to add an experience
+    if (isAddingExperience) {
+      setIsAddingExperience(false);
+      setFormIndex(formsManager.forms.length);
+    } else {
+      setFormIndex((prevIndex) => prevIndex + 1);
+    }
+
+    if (formIndex > formsManager.forms.length) {
       setIsReviewing(true);
     }
   };
@@ -108,7 +147,7 @@ const FormsManager = ({ savedData, onSave, onExit, onReset }) => {
         savedData={savedData}
         onEditStep={handleEdit}
         onSubmit={handleSubmit}
-        onLoading={isLoading}
+        isLoading={isLoading}
         showToast={showToast}
         onReset={() => handleStartOver(1)}
       />
@@ -117,16 +156,21 @@ const FormsManager = ({ savedData, onSave, onExit, onReset }) => {
 
   if (!formIndex) onExit(); // let the Main component control the return to homepage
 
+  // get count of experience
+  const experienceCount = Array.isArray(savedData[4]) ? savedData[4].length : 0;
+
   return (
     <Form
-      key={formIndex}
+      key={`${formIndex}-${experienceCount}`}
       title={currentForm.title}
       formControls={currentForm.controls}
-      initialData={savedData[formIndex]}
+      initialData={isExperienceStep ? {} : savedData[formIndex]}
       onFormSubmit={handleSubmit}
       onCancel={handleCancel}
       error={errorMessage}
       onClearError={handleClearError}
+      onAdd={handleAdd}
+      onSave={handleSave}
     />
   );
 };

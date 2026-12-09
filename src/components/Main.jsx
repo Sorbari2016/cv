@@ -7,6 +7,8 @@ const Main = () => {
   const [isClicked, setIsClicked] = useState(false);
   const [information, setInformation] = useState({});
 
+  console.log(information);
+
   // create method to handle cta button click
   const handleClick = () => {
     setIsClicked((prev) => !prev);
@@ -15,10 +17,22 @@ const Main = () => {
   // handle form submission
   const handleSave = (stepIndex, newInfo) => {
     // save data
-    setInformation((prevInfo) => ({
-      ...prevInfo,
-      [stepIndex]: newInfo,
-    }));
+    setInformation((prevInfo) => {
+      // check if we are saving for the experience step
+      if (String(stepIndex) === "4") {
+        const existingExperiences = prevInfo[stepIndex] || []; // store previous experience or an empty array
+        return {
+          ...prevInfo,
+          [stepIndex]: [...existingExperiences, newInfo],
+        };
+      }
+
+      // default behaviour for step 1 - 3
+      return {
+        ...prevInfo,
+        [stepIndex]: newInfo,
+      };
+    });
   };
 
   // create a handle resetting of entire information

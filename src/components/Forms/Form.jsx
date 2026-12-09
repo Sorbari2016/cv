@@ -3,6 +3,7 @@ import SaveButton from "./SaveButton";
 import GoBackButton from "./GoBackButton";
 import { useState } from "react";
 import { createCamelCase } from "../../utilities/utility";
+import { AddButton } from "../Forms/AddButton.jsx";
 
 const Form = ({
   title,
@@ -12,6 +13,8 @@ const Form = ({
   onCancel,
   error,
   onClearError,
+  onAdd,
+  onSave,
 }) => {
   const [inputValue, setInputValue] = useState(() =>
     formControls.reduce((accumulator, controller) => {
@@ -52,7 +55,8 @@ const Form = ({
       {error && <small className="error-message">{error}</small>}
       <span className="form-action">
         <GoBackButton onCancel={onCancel} />
-        <SaveButton />
+        <SaveButton onSave={onSave} />
+        {title.startsWith("Work") ? <AddButton onAdd={onAdd} /> : null}
       </span>
     </form>
   );

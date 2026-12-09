@@ -6,12 +6,14 @@ import phoneIcon from "../../assets/icons/phone-icon.png";
 import startOverIcon from "../../assets/icons/start-over-icon.png";
 import deleteIcon from "../../assets/icons/delete-icon.png";
 import { useEffect, useState } from "react";
+import { addIcon } from "./AddButton.jsx";
+import removeIcon from "../../assets/icons/cross.png";
 
 const Review = ({
   savedData = {},
   onEditStep,
   onSubmit,
-  onLoading,
+  isLoading,
   showToast,
   onReset,
 }) => {
@@ -29,13 +31,9 @@ const Review = ({
     discipline = "",
     yearOfCompletion = "",
   } = savedData[3] || {};
-  const {
-    title = "",
-    company = "",
-    responsibilities = "",
-    startDate = "",
-    endDate = "",
-  } = savedData[4] || {};
+
+  // change the destructuring for experiences
+  const experiences = Array.isArray(savedData[4]) ? savedData[4] : [];
 
   const [photoUrl, setPhotoUrl] = useState(null);
 
@@ -105,28 +103,38 @@ const Review = ({
             </div>
           </section>
 
+          {/* experiences */}
           <section className="experience">
             <h4 className="section-title">Experience</h4>
             <ul className="experience-list">
-              <li className="experience-item">
-                <div className="job">
-                  <span className="job-title">
-                    {title || "Job Title"}
-                    {(startDate || endDate) && (
-                      <>
-                        {" "}
-                        • {startDate || "?"} - {endDate || "Present"}
-                      </>
-                    )}
-                  </span>
-                </div>
-                <div className="company">
-                  <span className="company-name">{company || "Company"}</span>
-                </div>
-                <div className="responsibilities">
-                  {responsibilities || "No responsibilities listed."}
-                </div>
-              </li>
+              {experiences.length > 0 ? (
+                experiences.map((exp, index) => (
+                  <li key={index} className="experience-item">
+                    <div className="job">
+                      <span className="job-title">
+                        {exp.title || "Job Title"}
+                        {(exp.startDate || exp.endDate) && (
+                          <>
+                            {" "}
+                            • {exp.startDate || "?"} -{" "}
+                            {exp.endDate || "Present"}
+                          </>
+                        )}
+                      </span>
+                    </div>
+                    <div className="company">
+                      <span className="company-name">
+                        {exp.company || "Company"}
+                      </span>
+                    </div>
+                    <div className="responsibilities">
+                      {exp.responsibilities || "No responsibilities listed."}
+                    </div>
+                  </li>
+                ))
+              ) : (
+                <li className="experience-item">No experience added yet.</li>
+              )}
             </ul>
           </section>
         </article>
@@ -142,12 +150,13 @@ const Review = ({
 
           {formsManager.forms.map((section) => {
             const sectionData = savedData[section.id] || {};
+            const isArraySection = Array.isArray(sectionData);
 
             return (
               <section key={section.id} className="review-section">
                 <div className="review-section-header">
                   <h2>{section.title}</h2>
-                  {!onLoading && (
+                  {!isLoading && !isArraySection && (
                     <button
                       type="button"
                       className="btn btn-edit"
@@ -159,28 +168,107 @@ const Review = ({
                   )}
                 </div>
 
-                <dl className="review-details">
-                  {section.controls.map((control) => {
-                    const key = createCamelCase(control.label);
-                    const value = sectionData[key];
-                    const isFile = value instanceof File; // check if data instance of File
-                    return (
-                      <div key={key} className="review-item">
-                        <dt>{control.label}</dt>
-                        {/* render conditionally, if a file or not */}
-                        <dd>
-                          {isFile ? (
-                            <span>{value.name}</span>
-                          ) : value ? (
-                            value
-                          ) : (
-                            <em>Not provided</em>
-                          )}
-                        </dd>
-                      </div>
-                    );
-                  })}
-                </dl>
+                {isArraySection ? (
+                  <>
+                    {sectionData.length > 0 ? (
+                      sectionData.map((item, idx) => (
+                        <dl
+                          key={idx}
+                          className="review-details experience-group"
+                        >
+                          {section.controls.map((control) => {
+                            const key = createCamelCase(control.label);
+                            const value = item[key];
+                            return (
+                              <div key={key} className="review-item">
+                                {control.label === "Company" ? (
+                                  <>
+                                    <div className="review-item-header">
+                                      <dt>{control.label}</dt>
+                                      <dd>{value || <em>Not provided</em>}</dd>
+                                    </div>
+                                    {!isLoading && (
+                                      <div className="review-action">
+                                        <button
+                                          type="button"
+                                          className="btn btn-edit"
+                                          onClick={() => onEditStep(section.id)}
+                                        >
+                                          <img
+                                            src={removeIcon}
+                                            alt="remove icon"
+                                            width={18}
+                                            height={18}
+                                          />
+                                          Remove
+                                        </button>
+                                        <button
+                                          type="button"
+                                          className="btn btn-edit"
+                                          onClick={() => onEditStep(section.id)}
+                                        >
+                                          <img
+                                            src={editIcon}
+                                            alt=""
+                                            width={18}
+                                            height={18}
+                                          />
+                                          Edit
+                                        </button>
+                                      </div>
+                                    )}
+                                  </>
+                                ) : (
+                                  <>
+                                    <dt>{control.label}</dt>
+                                    <dd>{value || <em>Not provided</em>}</dd>
+                                  </>
+                                )}
+                              </div>
+                            );
+                          })}
+                        </dl>
+                      ))
+                    ) : (
+                      <p>
+                        <em>No experiences added.</em>
+                      </p>
+                    )}
+                    <div className="review-section-footer">
+                      <button className="btn btn-add-exp" type="button">
+                        <img
+                          src={addIcon}
+                          alt="add icon"
+                          height={18}
+                          width={18}
+                        />
+                        Add More
+                      </button>
+                    </div>
+                  </>
+                ) : (
+                  <dl className="review-details">
+                    {section.controls.map((control) => {
+                      const key = createCamelCase(control.label);
+                      const value = sectionData[key];
+                      const isFile = value instanceof File;
+                      return (
+                        <div key={key} className="review-item">
+                          <dt>{control.label}</dt>
+                          <dd>
+                            {isFile ? (
+                              <span>{value.name}</span>
+                            ) : value ? (
+                              value
+                            ) : (
+                              <em>Not provided</em>
+                            )}
+                          </dd>
+                        </div>
+                      );
+                    })}
+                  </dl>
+                )}
               </section>
             );
           })}
@@ -190,9 +278,14 @@ const Review = ({
               type="button"
               className="btn btn-secondary"
               onClick={onReset}
-              disabled={onLoading}
+              disabled={isLoading}
             >
-              <img src={startOverIcon} alt="" width={18} height={18} />
+              <img
+                src={startOverIcon}
+                alt="repeat icon"
+                width={18}
+                height={18}
+              />
               Start Over
             </button>
 
@@ -200,18 +293,18 @@ const Review = ({
               type="button"
               className="btn btn-danger"
               onClick={() => onEditStep(0)}
-              disabled={onLoading}
+              disabled={isLoading}
             >
-              <img src={deleteIcon} alt="" width={18} height={18} />
+              <img src={deleteIcon} alt="repeat icon" width={18} height={18} />
               Delete
             </button>
 
             <button
               type="submit"
               className="btn btn-primary"
-              disabled={onLoading}
+              disabled={isLoading}
             >
-              {onLoading ? "Generating PDF..." : "Download PDF"}
+              {isLoading ? "Generating PDF..." : "Download PDF"}
             </button>
           </div>
         </form>
