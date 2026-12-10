@@ -1,3 +1,5 @@
+import sampleCV from "../assets/images/clare_cv_sample.png";
+
 const Hero = ({ onClick }) => {
   return (
     <div id="hero">
@@ -17,11 +19,7 @@ const Hero = ({ onClick }) => {
       <section className="right">
         <div className="sample-container">
           <div className="sample">
-            <img src="#" alt="Sample CV" />
-            {/* fallback text while no image */}
-            <span className="placeholder-text">
-              placeholder: image of my last cv
-            </span>
+            <img src={sampleCV} alt="Sample CV" />
           </div>
         </div>
       </section>
