@@ -239,6 +239,37 @@ main > form.cv-form {
   display: none;
 }
 
+/* FOOTER */
+#main-footer {
+  margin-top: 1rem;
+}
+
+.footer-container {
+  display: flex;
+  padding: 2rem;
+  justify-content: center;
+  gap: 1.5rem;
+}
+
+.social-links {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.social-links img {
+  height: 24px;
+  width: 24px;
+}
+
+.copyright {
+  color: var(--text-muted);
+}
+
+.social-links a:hover {
+  transform: translateY(-1px);
+}
+
 /* Mobile responsiveness */
 @media (max-width: 600px) {
   main {
@@ -269,5 +300,19 @@ main > form.cv-form {
 
   #btn-add {
     width: auto;
+  }
+
+  .footer-container {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .social-links {
+    justify-content: center;
+    gap: 15px;
+  }
+
+  .copyright {
+    text-align: center;
   }
 }
